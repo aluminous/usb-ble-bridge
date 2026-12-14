@@ -1,0 +1,8 @@
+/target
+/.embuild
+/sdkconfig
+/sdkconfig.old
+/components_*.lock
+/out
+/.gvx_meta
+/.gvx_meta.lock

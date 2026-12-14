@@ -1,0 +1,40 @@
+[package]
+name = "usb-ble-bridge"
+version = "0.1.0"
+edition = "2021"
+resolver = "2"
+description = "Presents a wired USB keyboard as a Bluetooth Low Energy keyboard (ESP32-S3)"
+license = "MIT"
+
+[[bin]]
+name = "usb-ble-bridge"
+harness = false
+
+[profile.release]
+opt-level = "s"
+
+[profile.dev]
+debug = true
+opt-level = "z"
+
+[dependencies]
+anyhow = "1"
+log = "0.4"
+esp-idf-svc = { version = "0.54", features = ["critical-section", "embassy-sync"] }
+esp32-nimble = "0.14"
+
+[build-dependencies]
+embuild = "0.33.7"
+
+# Espressif's USB keyboard/mouse host driver (C). `src/bindings.h` names the
+# headers Rust bindings are generated for; they land in `esp_idf_svc::sys::hid`.
+[[package.metadata.esp-idf-sys.extra_components]]
+remote_component = { name = "espressif/usb_host_hid", version = "^1.2.1" }
+bindings_header = "src/bindings.h"
+bindings_module = "hid"
+
+# Espressif's driver for addressable (WS2812) LEDs; bindings in `sys::led`.
+[[package.metadata.esp-idf-sys.extra_components]]
+remote_component = { name = "espressif/led_strip", version = "~2.5" }
+bindings_header = "src/bindings_led.h"
+bindings_module = "led"
