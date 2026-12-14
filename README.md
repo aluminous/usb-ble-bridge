@@ -116,6 +116,7 @@ Install the toolchain once with `cargo install espup ldproxy espflash` and
 | `src/bindings.h` | C headers that Rust bindings are generated for |
 | `sdkconfig.defaults` | ESP-IDF settings |
 | `tools/` | Container build scripts |
+| `case/` | A printable case for the board (OpenSCAD); see [case/README.md](case/README.md) |
 
 ## License
 
